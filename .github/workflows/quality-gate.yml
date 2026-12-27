@@ -34,8 +34,7 @@ jobs:
           if [ "${{ runner.os }}" = "Linux" ]; then
             pre-commit run --all-files --show-diff-on-failure
           else
-            SKIP=hadolint-docker \
-              pre-commit run --all-files --show-diff-on-failure
+            SKIP=hadolint-docker pre-commit run --all-files --show-diff-on-failure
           fi
       - name: Validate Jupyter notebook structure
         shell: bash
