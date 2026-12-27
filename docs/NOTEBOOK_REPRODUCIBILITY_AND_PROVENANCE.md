@@ -77,3 +77,19 @@ A partial matrix, skipped platform, missing artifact, unavailable log, or stale-
 - OpenAI Responses API: https://developers.openai.com/api/reference/python/resources/responses/methods/create
 - Shapely: https://shapely.readthedocs.io/
 - GeoPandas: https://geopandas.org/en/stable/
+
+## OpenAI to Z Challenge — competition-specific rules
+
+Competition rules: https://www.kaggle.com/competitions/openai-to-z-challenge/rules (checked 2026-12-27).
+
+The rules page states that the challenge is intended to use OpenAI o3/o4-mini and GPT-4.1 models to help identify possibly hidden archaeological sites. It also states:
+- No competition data is provided by the sponsor for this challenge.
+- External data may be used when it is publicly available and equally accessible to all participants at no cost, or otherwise meets the rules' reasonableness criteria.
+- Publicly shared competition code must be shared on the Kaggle competition discussion forum or notebooks associated with that competition.
+- Publicly shared competition code must be licensed under an OSI-approved license that does not limit commercial use.
+- The winning submission and source code used to generate it must be licensed under CC0, subject to the specific rules and third-party license exceptions.
+- Submissions must not contain security vulnerabilities, hard-coded credentials, plaintext passwords, or prohibited personally identifiable information.
+
+**Practical consequence:** the prior notebook's local "CC BY 4.0" statement is not treated as satisfying the competition's OSI-approved-code-license requirement. This repository has no root LICENSE file, so no license is implied or granted by the notebook. Do not publish competition code as a public Kaggle competition contribution until the owner has selected an OSI-approved license and verified rights in all included third-party code. Dataset/API licenses remain independent.
+
+The competition page must be rechecked before any submission or public sharing. These notes do not establish that a particular API/model usage, external dataset, paid service, or model endpoint is eligible; confirm the exact competition rules, model availability, and cost/access reasonableness for the intended use.
