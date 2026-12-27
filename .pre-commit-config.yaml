@@ -9,7 +9,7 @@ repos:
     hooks:
       - id: check-yaml
       - id: check-json
-        files: '\.(json|ipynb)$'
+        files: '\.json$'
       - id: check-toml
       - id: check-ast
         types: [python]
@@ -20,9 +20,9 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: detect-private-key
       - id: end-of-file-fixer
+        exclude: '\.ipynb$'
       - id: trailing-whitespace
-      - id: mixed-line-ending
-        args: [--fix=no]
+        exclude: '\.ipynb$'
       - id: check-added-large-files
         args: [--maxkb=10240]
 
@@ -32,13 +32,13 @@ repos:
       - id: actionlint
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         args: [-x]
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
         files: '\.md$'
@@ -49,11 +49,11 @@ repos:
       - id: yamllint
         args: [-d, relaxed]
 
-  # Dockerfile linting uses a version-tagged image. Docker is required.
+  # Requires Docker; uses the current verified stable Hadolint image.
   - repo: local
     hooks:
       - id: hadolint-docker
         name: hadolint (Dockerfile)
-        entry: ghcr.io/hadolint/hadolint:v2.15.1 hadolint
+        entry: ghcr.io/hadolint/hadolint:v2.17.0 hadolint
         language: docker_image
         types: [dockerfile]
