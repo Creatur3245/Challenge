@@ -6,13 +6,26 @@ This policy applies to the notebooks in this repository. A notebook is not certi
 
 ## Runtime targets
 
-| Target | Expected behavior | Required evidence |
-|---|---|---|
-| Local Jupyter | Python kernel, local data paths, explicit credentials | clean-kernel execution, dependency inventory, output manifest |
-| Google Colab | optional google.colab.userdata, Drive only when mounted explicitly | fresh runtime execution, project/auth configuration recorded |
-| Kaggle Notebooks | attached/versioned data sources, /kaggle/input read-only, /kaggle/working outputs | Save & Run All version, attached input identifiers, internet/accelerator settings and competition rules checked |
-| GitHub Actions | deterministic offline tests and syntax/dependency checks | complete matrix logs and artifacts at exact PR head |
-| Earth Engine | authenticated Cloud project and authorized asset access | project ID (not credentials), dataset asset metadata, request timestamp and terms |
+### Local Jupyter
+- Expected: Python kernel, local data paths, explicit credentials.
+- Evidence: clean-kernel execution, dependency inventory, output manifest.
+
+### Google Colab
+- Expected: optional `google.colab.userdata`; Drive only when mounted explicitly.
+- Evidence: fresh runtime execution and project/auth configuration.
+
+### Kaggle Notebooks
+- Expected: attached/versioned data sources, `/kaggle/input` read-only, `/kaggle/working` outputs.
+- Evidence: Save & Run All version, attached input identifiers, internet/accelerator settings, and competition-rule review.
+
+### GitHub Actions
+- Expected: deterministic offline tests and syntax/dependency checks.
+- Evidence: complete matrix logs and artifacts at exact PR head.
+
+### Earth Engine
+- Expected: authenticated Cloud project and authorized asset access.
+- Evidence: project ID (not credentials), dataset asset metadata, request timestamp, and terms.
+
 
 Kaggle's notebook documentation describes versioned runs, attached data sources, competition-rule acceptance, runtime settings, and /kaggle/working outputs: [https://www.kaggle.com/docs/notebooks](https://www.kaggle.com/docs/notebooks). A Kaggle workflow must not assume general internet access or interactive browser authentication. Google Colab userdata and Google Drive are optional integrations, not universal dependencies.
 
