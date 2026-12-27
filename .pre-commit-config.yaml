@@ -54,6 +54,6 @@ repos:
     hooks:
       - id: hadolint-docker
         name: hadolint (Dockerfile)
-        entry: hadolint/hadolint:v2.15.1 hadolint
+        entry: ghcr.io/hadolint/hadolint:v2.15.1 hadolint
         language: docker_image
         types: [dockerfile]
