@@ -68,16 +68,16 @@ jobs:
           PY
 
   docker:
-    name: Docker build smoke test
+    name: Docker applicability (build only when Dockerfile exists)
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-      - name: Build Dockerfile when present
+      - name: Check Docker applicability and build when present
         shell: bash
         run: |
           if [ -f Dockerfile ]; then
             docker build --pull --tag local/repository-smoke-test:ci .
           else
-            echo "No root Dockerfile; Docker build not applicable."
+            echo "NOT APPLICABLE: this notebook-only repository has no root Dockerfile or container image deliverable."
           fi
