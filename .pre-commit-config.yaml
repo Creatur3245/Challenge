@@ -26,27 +26,27 @@ repos:
       - id: check-added-large-files
         args: [--maxkb=10240]
 
-  # GitHub Actions workflow syntax, expressions, and security checks.
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
     hooks:
       - id: actionlint
 
-  # Shell script static analysis.
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
     hooks:
       - id: shellcheck
         args: [-x]
 
-  # Markdown documentation quality.
   - repo: https://github.com/markdownlint/markdownlint
     rev: v0.13.0
     hooks:
       - id: markdownlint
 
-  # Dockerfile linting. Requires Docker; image version is pinned.
-  - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+  # Dockerfile linting uses a version-tagged image. Docker is required.
+  - repo: local
     hooks:
       - id: hadolint-docker
+        name: hadolint (Dockerfile)
+        entry: ghcr.io/hadolint/hadolint:v2.15.1 hadolint
+        language: docker_image
+        types: [dockerfile]
