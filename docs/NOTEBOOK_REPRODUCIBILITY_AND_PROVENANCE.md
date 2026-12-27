@@ -14,7 +14,7 @@ This policy applies to the notebooks in this repository. A notebook is not certi
 | GitHub Actions | deterministic offline tests and syntax/dependency checks | complete matrix logs and artifacts at exact PR head |
 | Earth Engine | authenticated Cloud project and authorized asset access | project ID (not credentials), dataset asset metadata, request timestamp and terms |
 
-Kaggle's notebook documentation describes versioned runs, attached data sources, competition-rule acceptance, runtime settings, and /kaggle/working outputs: https://www.kaggle.com/docs/notebooks. A Kaggle workflow must not assume general internet access or interactive browser authentication. Google Colab userdata and Google Drive are optional integrations, not universal dependencies.
+Kaggle's notebook documentation describes versioned runs, attached data sources, competition-rule acceptance, runtime settings, and /kaggle/working outputs: [https://www.kaggle.com/docs/notebooks](https://www.kaggle.com/docs/notebooks). A Kaggle workflow must not assume general internet access or interactive browser authentication. Google Colab userdata and Google Drive are optional integrations, not universal dependencies.
 
 ## Dependencies
 
@@ -25,12 +25,14 @@ The broad compatibility ranges are in requirements-notebooks.txt. For any publis
 Each external dataset must have a source URL, dataset/product identifier, version or acquisition date, retrieval date, CRS, attribution requirement, license/terms URL, and checksum where practical. A source's availability does not imply that it is public domain or licensed for redistribution.
 
 The GEDI sample file and NASA GEDI product documentation are separate references:
-- https://github.com/opengeos/NASA-GEDI
-- https://lpdaac.usgs.gov/products/gedi02_av002/
+
+- [https://github.com/opengeos/NASA-GEDI](https://github.com/opengeos/NASA-GEDI)
+- [https://lpdaac.usgs.gov/products/gedi02_av002/](https://lpdaac.usgs.gov/products/gedi02_av002/)
 
 TerraBrasilis portal and WFS are distinct endpoints:
-- http://terrabrasilis.dpi.inpe.br/en/
-- https://geoserver-terra.apps.mma.gov.br/geoserver/ows
+
+- [http://terrabrasilis.dpi.inpe.br/en/](http://terrabrasilis.dpi.inpe.br/en/)
+- [https://geoserver-terra.apps.mma.gov.br/geoserver/ows](https://geoserver-terra.apps.mma.gov.br/geoserver/ows)
 
 The repository currently has no root LICENSE file. Notebook-local license statements such as "CC BY 4.0" are not treated as a repository-wide grant. Do not add a root license or relicense third-party material until ownership and permissions are established. Dataset/API terms remain separate from code licensing.
 
@@ -67,22 +69,23 @@ A partial matrix, skipped platform, missing artifact, unavailable log, or stale-
 
 ## References
 
-- Kaggle Notebooks: https://www.kaggle.com/docs/notebooks
-- Google Colab FAQ: https://research.google.com/colaboratory/faq.html
-- Jupyter Notebook documentation: https://docs.jupyter.org/
-- nbformat: https://nbformat.readthedocs.io/
-- Earth Engine Python API: https://developers.google.com/earth-engine/guides/python_install
-- Earth Engine authentication: https://developers.google.com/earth-engine/guides/auth
-- OpenAI Python SDK: https://developers.openai.com/api/reference/python
-- OpenAI Responses API: https://developers.openai.com/api/reference/python/resources/responses/methods/create
-- Shapely: https://shapely.readthedocs.io/
-- GeoPandas: https://geopandas.org/en/stable/
+- Kaggle Notebooks: [https://www.kaggle.com/docs/notebooks](https://www.kaggle.com/docs/notebooks)
+- Google Colab FAQ: [https://research.google.com/colaboratory/faq.html](https://research.google.com/colaboratory/faq.html)
+- Jupyter Notebook documentation: [https://docs.jupyter.org/](https://docs.jupyter.org/)
+- nbformat: [https://nbformat.readthedocs.io/](https://nbformat.readthedocs.io/)
+- Earth Engine Python API: [https://developers.google.com/earth-engine/guides/python_install](https://developers.google.com/earth-engine/guides/python_install)
+- Earth Engine authentication: [https://developers.google.com/earth-engine/guides/auth](https://developers.google.com/earth-engine/guides/auth)
+- OpenAI Python SDK: [https://developers.openai.com/api/reference/python](https://developers.openai.com/api/reference/python)
+- OpenAI Responses API: [https://developers.openai.com/api/reference/python/resources/responses/methods/create](https://developers.openai.com/api/reference/python/resources/responses/methods/create)
+- Shapely: [https://shapely.readthedocs.io/](https://shapely.readthedocs.io/)
+- GeoPandas: [https://geopandas.org/en/stable/](https://geopandas.org/en/stable/)
 
 ## OpenAI to Z Challenge — competition-specific rules
 
-Competition rules: https://www.kaggle.com/competitions/openai-to-z-challenge/rules (checked 2026-12-27).
+Competition rules: [https://www.kaggle.com/competitions/openai-to-z-challenge/rules](https://www.kaggle.com/competitions/openai-to-z-challenge/rules) (checked 2026-12-27).
 
 The rules page states that the challenge is intended to use OpenAI o3/o4-mini and GPT-4.1 models to help identify possibly hidden archaeological sites. It also states:
+
 - No competition data is provided by the sponsor for this challenge.
 - External data may be used when it is publicly available and equally accessible to all participants at no cost, or otherwise meets the rules' reasonableness criteria.
 - Publicly shared competition code must be shared on the Kaggle competition discussion forum or notebooks associated with that competition.
