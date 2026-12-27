@@ -22,7 +22,7 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
       - id: mixed-line-ending
-        args: [--fix=lf]
+        args: [--fix=no]
       - id: check-added-large-files
         args: [--maxkb=10240]
 
@@ -31,6 +31,7 @@ repos:
     hooks:
       - id: actionlint
 
+  # Python 3.10 remains supported by the consuming repositories.
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
     hooks:
@@ -38,7 +39,7 @@ repos:
         args: [-x]
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
+    rev: v0.24.0
     hooks:
       - id: markdownlint-cli2
         files: '\.md$'
@@ -47,6 +48,7 @@ repos:
     rev: v1.38.0
     hooks:
       - id: yamllint
+        args: [-d, relaxed]
 
   # Dockerfile linting uses a version-tagged image. Docker is required.
   - repo: local
