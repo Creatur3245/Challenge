@@ -10,7 +10,7 @@ repos:
       # Structured files and Python source.
       - id: check-yaml
       - id: check-json
-        files: \\.(json|ipynb)$
+        files: \.(json|ipynb)$
       - id: check-toml
       - id: check-ast
         types: [python]
