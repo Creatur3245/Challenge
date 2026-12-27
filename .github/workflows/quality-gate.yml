@@ -26,6 +26,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install pre-commit and notebook validator
         run: python -m pip install --disable-pip-version-check pre-commit nbformat
+      - name: Install notebook runtime dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-notebooks.txt
+      - name: Smoke-test notebook runtime imports
+        run: |
+          python -c "import geopandas, pandas, shapely, pyproj, requests, openai, ee, nbformat; print('Notebook runtime imports passed')"
       - name: Validate hook configuration
         run: pre-commit validate-config .pre-commit-config.yaml
       - name: Run hooks across tracked files
