@@ -34,7 +34,7 @@ The notebook attributes this wording to an AI-assisted interpretation of an oral
 
 The notebook reports that the map combines Checkpoint 1 elements with additional overlays, including schools, roads, waterways, and ecological markers.
 
-![Checkpoint 2 map](sandbox:/mnt/data/Checkpoint2_FullOverlayMap.png)
+![Checkpoint 2 map](Checkpoint2_FullOverlayMap.png)
 
 ### 💡 Potential uses
 
