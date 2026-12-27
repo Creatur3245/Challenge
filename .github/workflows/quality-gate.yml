@@ -48,7 +48,18 @@ jobs:
                   continue
               notebook = nbformat.read(path, as_version=4)
               nbformat.validate(notebook)
-          print(f"Validated {len(paths)} notebook file(s).")
+              for index, cell in enumerate(notebook.cells):
+                  if cell.cell_type != "code":
+                      continue
+                  source = cell.source
+                  if any(line.lstrip().startswith(("!", "%")) for line in source.splitlines()):
+                      continue  # IPython magics/shell commands require the notebook runtime.
+                  compile(source, f"{path}:cell-{index}", "exec")
+                  if "openai.ChatCompletion.create" in source:
+                      raise SystemExit(f"Deprecated OpenAI SDK call in {path}, cell {index}")
+                  if "YOUR_OPENAI_API_KEY" in source:
+                      raise SystemExit(f"Hard-coded credential placeholder in {path}, cell {index}")
+          print(f"Validated notebook JSON and syntax in {len(paths)} notebook file(s).")
           PY
 
   docker:
