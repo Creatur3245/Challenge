@@ -25,9 +25,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install pre-commit and notebook validator
-        run: |
-          python -m pip install --disable-pip-version-check \
-            pre-commit nbformat
+        run: python -m pip install --disable-pip-version-check pre-commit nbformat
       - name: Validate hook configuration
         run: pre-commit validate-config .pre-commit-config.yaml
       - name: Run hooks across tracked files
