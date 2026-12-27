@@ -8,3 +8,4 @@ requests>=2.31,<3
 nbformat>=5.9,<6
 openai>=1.0,<3
 earthengine-api>=1.5,<2
+pyogrio>=0.7,<1
