@@ -7,7 +7,7 @@ This notebook explores **Anomaly #3**, located at **(-4.00, -53.99)**, and its p
 ### 📍 Key discoveries
 
 | Anomaly | Latitude | Longitude | Radius (m) | Description |
-|---|---:|---:|---:|---|
+| :--- | ---: | ---: | ---: | :--- |
 | 3 | -4.00 | -53.99 | 50 | Deforestation patch near waterways |
 | Reference | -10.43 | -53.20 | — | Kuhikugu archaeological site |
 
@@ -24,7 +24,7 @@ The notebook attributes this wording to an AI-assisted interpretation of an oral
 ### 🧭 Comparative analysis
 
 | Feature | Anomaly #3 | Kuhikugu |
-|---|---|---|
+| :--- | :--- | :--- |
 | Elevation | Topographic shift | Plateau area |
 | Water proximity | Near stream/river | Along river bends |
 | Soil type | Lateritic, red clay (reported) | Terra preta zones (reported) |
