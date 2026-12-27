@@ -1,0 +1,53 @@
+name: Quality Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    name: Pre-commit / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pre-commit
+        run: python -m pip install --disable-pip-version-check pre-commit
+      - name: Validate hook configuration
+        run: pre-commit validate-config .pre-commit-config.yaml
+      - name: Run hooks across tracked files
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            pre-commit run --all-files --show-diff-on-failure
+          else
+            SKIP=hadolint-docker pre-commit run --all-files --show-diff-on-failure
+          fi
+
+  docker:
+    name: Docker build smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Build Dockerfile when present
+        shell: bash
+        run: |
+          if [ -f Dockerfile ]; then
+            docker build --pull --tag local/repository-smoke-test:ci .
+          else
+            echo "No root Dockerfile; Docker build not applicable."
+          fi
