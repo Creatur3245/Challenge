@@ -15,12 +15,12 @@ ARCHIVED = {
     "ms_strange_geospatial_anomaly_quest (1).ipynb",
 }
 LEGACY_PATTERNS = (
-    re.compile(r"openai\\.ChatCompletion"),
-    re.compile(r"openai\\.api_key"),
+    re.compile(r"openai\.ChatCompletion"),
+    re.compile(r"openai\.api_key"),
     re.compile(r"YOUR_OPENAI_API_KEY"),
 )
 HARDCODED_SECRET = re.compile(
-    r"""(?i)(?:api[_-]?key|client[_-]?secret|password)\\s*=\\s*['"][^'"]{12,}['"]"""
+    r"""(?i)(?:api[_-]?key|client[_-]?secret|password)\s*=\s*['"][^'"]{12,}['"]"""
 )
 
 def main() -> int:
@@ -52,7 +52,7 @@ def main() -> int:
             if HARDCODED_SECRET.search(source):
                 failures.append(f"{path.relative_to(ROOT)} cell {index}: possible hardcoded secret.")
     if failures:
-        print("\\n".join(failures), file=sys.stderr)
+        print("\n".join(failures), file=sys.stderr)
         return 1
     print(f"Validated {len(notebooks)} notebook files; no stale outputs or legacy key patterns.")
     return 0
