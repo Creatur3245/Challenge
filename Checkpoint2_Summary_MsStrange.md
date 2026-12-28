@@ -28,7 +28,7 @@ Use `ms_strange_geospatial_screening_hardened.ipynb`. It requires real local inp
 6. Do not publish precise locations of potentially sensitive heritage sites without authorization and a documented disclosure review.
 
 ### Repository evidence
-- `site_distances_km.csv`: retained as an unverified historical calculation; no independent provenance or validation is asserted.
+- `site_distances_km.csv`: removed from this remediation branch because its provenance and disclosure safety could not be established. Deletion does not erase the file from earlier Git commits; review branch history before any release.
 - `coordinate_verification.py`: now reads an authorized local input and produces only a coarse density plot; no coordinates are hardcoded.
 - `Checkpoint2_FullOverlayMap.png`: removed from this remediation branch because its coordinate disclosure and provenance could not be verified.
 
