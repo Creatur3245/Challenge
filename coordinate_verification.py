@@ -52,6 +52,12 @@ if not data["latitude"].between(-90, 90).all():
     raise ValueError("Latitude values are outside WGS84 bounds.")
 if data["authorization_reference"].astype(str).str.strip().eq("").any():
     raise PermissionError("Every record requires an authorization reference.")
+references = data["authorization_reference"].astype(str).str.strip().unique().tolist()
+if references != [AUTHORIZATION_REFERENCE]:
+    raise PermissionError(
+        "Every row's authorization_reference must match the operator-supplied "
+        "COORDINATE_AUTHORIZATION_REFERENCE audit label."
+    )
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 fig, ax = plt.subplots(figsize=(8, 6))
