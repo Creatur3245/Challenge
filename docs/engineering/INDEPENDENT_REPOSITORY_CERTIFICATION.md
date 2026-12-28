@@ -1,6 +1,6 @@
 # Independent Repository Certification Standard
 
-**Standard ID:** IRCS-1.0.0  
+**Standard ID:** IRCS-1.0.0
 **Scope:** This repository, independently of every other repository in the portfolio.
 
 ## 1. Independence is mandatory
