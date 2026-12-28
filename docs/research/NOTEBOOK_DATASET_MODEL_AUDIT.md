@@ -1,6 +1,6 @@
 # Geospatial notebook, dataset, and model audit
 
-**Audited source:** PR #7 head `6a5940d1cc2275aeeb4e7641bcc4e546a58f18b8`  
+**Audited source:** PR #7 head `6a5940d1cc2275aeeb4e7641bcc4e546a58f18b8`
 **Disposition:** one hardened research-only screening notebook is present; legacy anomaly notebooks are disabled. No source datasets or trained models are committed.
 
 | Artifact | Status | Boundary |
