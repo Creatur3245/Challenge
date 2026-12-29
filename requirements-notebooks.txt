@@ -1,0 +1,11 @@
+# Notebook runtime dependencies for the Challenge repository.
+# Compatible version ranges; resolve and record exact versions in each executed run.
+geopandas>=1.0,<2
+pandas>=2.0,<4
+shapely>=2.0,<3
+pyproj>=3.6,<4
+requests>=2.31,<3
+nbformat>=5.9,<6
+openai>=1.0,<3
+earthengine-api>=1.5,<2
+pyogrio>=0.7,<1
