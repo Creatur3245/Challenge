@@ -1,47 +1,70 @@
+# Ms. Strange's Geospatial Anomaly Quest — Checkpoint 2
 
-# 🧭 Ms. Strange's Geospatial Anomaly Quest — Checkpoint 2
+## Scope and evidence status
 
-## 🌍 Feature Discovery: Anomaly #3 vs Kuhikugu
-This notebook explores **Anomaly #3**, located at **(-4.00, -53.99)**, and its proximity and potential cultural connection to the **historical Kuhikugu site** at **(-10.43, -53.20)**. Both exist within the Amazon basin, particularly within Brazil's vast rainforest zone, long theorized to hold vast archaeological mysteries.
+This document summarizes a project hypothesis about an anomaly near the
+coordinates `(-4.002272, -53.990294)`. The coordinates are project inputs,
+not an independently verified archaeological site or discovery.
 
-### 📍 Key Discoveries
-| Anomaly # | Latitude | Longitude | Radius (m) | Description                            |
-|-----------|----------|-----------|------------|----------------------------------------|
-| 3         | -4.00    | -53.99    | 50         | Patch of deforestation near waterways  |
-| Reference | -10.43   | -53.20    | —          | Kuhikugu ruins (pre-Columbian site)    |
+The project also lists a reference coordinate for Kuhikugu as
+`(-10.43, -53.20)`. That reference coordinate needs confirmation against an
+authoritative geographic or archaeological source before it is used.
 
-### 🧪 Algorithmic Detection
-Using a combination of anomaly detection techniques (LiDAR-based elevation + vegetation variation + Sentinel-2 NDVI change detection), we highlight this site as a potential dig zone.
+Using the two coordinates exactly as written, their approximate great-circle
+separation is **720 km**. They should not be described as nearby or as a
+demonstrated cultural connection.
 
-### 📖 GPT Extracted Cross-Reference
-> "*“By the river’s bend, where the red fruit trees thrive, there are echoes of stone where no stone should be.”* — translated from an oral map transcription via GPT-4.1, referencing a location consistent with the anomaly coordinates.
+## Project input coordinates
 
-### 🧭 Comparative Analysis
-| Feature         | Anomaly #3           | Kuhikugu             |
-|-----------------|----------------------|----------------------|
-| Elevation       | Topographic shift    | Plateau area         |
-| Water Proximity | Near stream/river    | Along river bends    |
-| Soil Type       | Lateritic, red clay  | Terra preta zones    |
-| Human Impact    | Recent deforestation | Pre-Columbian ruins  |
+| Reference | Latitude | Longitude |
+| --- | ---: | ---: |
+| Anomaly 3 | -4.002272 | -53.990294 |
+| Kuhikugu reference | -10.43 | -53.20 |
 
-### 🗺️ Visual Overlay Map
-All elements from Checkpoint 1 + additional overlays (e.g. schools, roads, water routes, ecological markers) have been plotted for high-resolution interpretation.
+The approximate distance is a calculation from these supplied coordinates;
+it does not verify either location or establish a historical relationship.
 
-![Checkpoint 2 Map](sandbox:/mnt/data/Checkpoint2_FullOverlayMap.png)
+## Methods — not yet independently reproduced
 
----
+The project describes potential analysis using:
 
-### 💡 Use Case Potential
-This anomaly zone could become:
-- A future research expedition focus
-- A conservation buffer zone
-- An AI-assisted dig recommendation point
+- Satellite imagery and vegetation indices.
+- Elevation and terrain data.
+- Geospatial overlays and distance calculations.
 
-## ✅ Files Included
-- `Ms_Strange_Sentinel_Spell_Checkpoint1.ipynb`
-- `ms_strange_geospatial_anomaly_quest.ipynb`
-- `Checkpoint2_FullOverlayMap.png`
+The repository does not currently provide a clean, reproducible execution
+record demonstrating that every listed source was acquired, licensed,
+validated, and processed. Treat the methods as project intentions until
+their inputs, versions, coordinate reference systems, and outputs are
+recorded.
 
----
+## Interpretation and limitations
 
-🌀 *"History whispers through the roots. We just need to listen."* — Ms. Strange
+- A vegetation or land-cover anomaly is not evidence of an archaeological
+  structure.
+- No GPT-generated oral-history quotation is presented as evidence.
+- No archaeological discovery, cultural connection, or excavation target is
+  established by this notebook.
+- Any field activity should prioritize lawful environmental verification,
+  conservation, and consultation with relevant local and Indigenous
+  authorities.
+
+## Related repository notebooks
+
+- `Ms_Strange_Sentinel_Spell_Checkpoint1 (1).ipynb`
+- `ms-strange-openai-to-z-challenge.ipynb`
+- `ms_strange_geospatial_anomaly_quest (1).ipynb`
+
+A rendered overlay map is not tracked alongside this Markdown file in the
+current repository tree. Do not treat an external sandbox image path as a
+version-controlled project artifact.
+
+## Next verification gates
+
+1. Verify both coordinate sources and record their provenance.
+1. Recompute distances from the authoritative coordinate records.
+1. Record each imagery/elevation source, license, acquisition date, CRS, and
+   SHA-256 checksum.
+1. Execute the notebook in a clean environment and preserve outputs.
+1. Separate observed features from model-generated descriptions and
+   archaeological interpretations.
