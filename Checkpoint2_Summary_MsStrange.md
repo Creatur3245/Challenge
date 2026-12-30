@@ -62,9 +62,9 @@ version-controlled project artifact.
 ## Next verification gates
 
 1. Verify both coordinate sources and record their provenance.
-2. Recompute distances from the authoritative coordinate records.
-3. Record each imagery/elevation source, license, acquisition date, CRS, and
+1. Recompute distances from the authoritative coordinate records.
+1. Record each imagery/elevation source, license, acquisition date, CRS, and
    SHA-256 checksum.
-4. Execute the notebook in a clean environment and preserve outputs.
-5. Separate observed features from model-generated descriptions and
+1. Execute the notebook in a clean environment and preserve outputs.
+1. Separate observed features from model-generated descriptions and
    archaeological interpretations.
