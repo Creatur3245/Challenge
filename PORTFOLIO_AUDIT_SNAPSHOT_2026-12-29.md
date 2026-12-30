@@ -30,3 +30,10 @@ Official rules state the sponsor supplied no competition dataset. External asset
 
 ## Certification vocabulary
 `STATIC_CHECKED` = parse/static source checks; `EXECUTED` = clean-kernel run; `TESTED` = named assertions on real data; `REPRODUCED` = independent rerun within tolerance; `SCORER_PARITY` = independent implementation agrees with official scorer; `VERIFIED` = provenance and acceptance gates reviewed; `ACCEPTED` = project acceptance criteria passed. Parsing alone never constitutes certification.
+
+
+## Squares in Squares metric regression
+The mounted metric notebook `squares-in-squares.ipynb` was executed against the four exact-contact, axis-aligned unit squares with centers (0.6, 0.6), (1.6, 0.6), (0.6, 1.6), and (1.6, 1.6), all with angle 0. The current metric returned `(False, 'Overlap undecidable at max precision')`; puzzle evaluation therefore rejected the valid L=2, score=0 packing. The escalation sequence is 50/100/200/500 dps, but no exact-contact fallback exists. Proposed narrow repair: after interval escalation only, apply exact Fraction arithmetic to original decimal strings only when both original angle literals are exactly zero; reject positive-area overlap and accept edge/corner-only contact. This patch and regression suite remain pending; no source file was changed in this pass.
+
+## CI evidence
+The new `Notebook static validation` GitHub Actions workflow on Challenge PR #9 completed successfully (run 52662530335; job `validate`, all steps successful). This certifies only static notebook JSON/nbformat/source checks for the Challenge repository; it does not execute the notebooks or certify external integrations.
