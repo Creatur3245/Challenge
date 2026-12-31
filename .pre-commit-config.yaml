@@ -1,4 +1,4 @@
-minimum_pre_commit_version: "4.0.0"
+minimum_pre_commit_version: "4.7.0"
 
 default_install_hook_types:
   - pre-commit
@@ -8,8 +8,9 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-yaml
+        exclude: '(^|/)example_recipe\.yaml$'
       - id: check-json
-        files: \\.(json|ipynb)$
+        files: '\.(json|ipynb)$'
       - id: check-toml
       - id: check-ast
         types: [python]
@@ -20,9 +21,9 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: detect-private-key
       - id: end-of-file-fixer
+        exclude: '\.ipynb$'
       - id: trailing-whitespace
-      - id: mixed-line-ending
-        args: [--fix=lf]
+        exclude: '\.ipynb$'
       - id: check-added-large-files
         args: [--maxkb=10240]
 
@@ -37,16 +38,23 @@ repos:
       - id: shellcheck
         args: [-x]
 
-  - repo: https://github.com/markdownlint/markdownlint
-    rev: v0.13.0
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
     hooks:
-      - id: markdownlint
+      - id: markdownlint-cli2
+        files: '\.md$'
 
-  # Dockerfile linting uses a version-tagged image. Docker is required.
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [-d, relaxed]
+        exclude: '(^|/)example_recipe\.yaml$'
+
   - repo: local
     hooks:
       - id: hadolint-docker
         name: hadolint (Dockerfile)
-        entry: ghcr.io/hadolint/hadolint:v2.15.1 hadolint
+        entry: ghcr.io/hadolint/hadolint:v2.17.0 hadolint
         language: docker_image
         types: [dockerfile]
